@@ -23,9 +23,9 @@ export const WELCOME_LINKS = {
  * real name, then to "there" as a graceful default.
  */
 const pickGreetingName = (user: WelcomeUser): string => {
-  const candidates = [user.displayName, user.realName].map((value) => value?.trim()).filter(
-    (value): value is string => typeof value === 'string' && value.length > 0,
-  );
+  const candidates = [user.displayName, user.realName]
+    .map((value) => value?.trim())
+    .filter((value): value is string => typeof value === 'string' && value.length > 0);
   return candidates[0] ?? 'there';
 };
 

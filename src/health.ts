@@ -28,11 +28,7 @@ export interface HealthServerOptions {
   logger: Logger;
 }
 
-const send = (
-  res: ServerResponse,
-  statusCode: number,
-  body: Record<string, unknown>,
-): void => {
+const send = (res: ServerResponse, statusCode: number, body: Record<string, unknown>): void => {
   const payload = JSON.stringify(body);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -79,7 +75,8 @@ export const createHealthServer = (opts: HealthServerOptions): HealthServer => {
         server.listen(configuredPort, () => {
           server?.off('error', reject);
           const addr = server?.address();
-          const bound = typeof addr === 'object' && addr !== null ? (addr as AddressInfo).port : configuredPort;
+          const bound =
+            typeof addr === 'object' && addr !== null ? (addr as AddressInfo).port : configuredPort;
           logger.info({ port: bound }, 'Health server listening');
           resolve();
         });
