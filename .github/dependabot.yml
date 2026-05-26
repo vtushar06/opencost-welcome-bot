@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '04:00'
+      timezone: Etc/UTC
+    open-pull-requests-limit: 5
+    groups:
+      typescript-toolchain:
+        patterns:
+          - 'typescript'
+          - '@typescript-eslint/*'
+          - 'eslint*'
+          - 'prettier'
+      slack-stack:
+        patterns:
+          - '@slack/*'
+      test-stack:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+    commit-message:
+      prefix: 'chore(deps)'
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(ci)'
+    labels:
+      - dependencies
+      - github-actions
+
+  - package-ecosystem: docker
+    directory: '/'
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: 'chore(docker)'
+    labels:
+      - dependencies
+      - docker
