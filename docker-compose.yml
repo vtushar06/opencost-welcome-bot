@@ -1,0 +1,31 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: opencost-welcome-bot:local
+    container_name: opencost-welcome-bot
+    restart: unless-stopped
+    # Pulls SLACK_BOT_TOKEN, SLACK_APP_TOKEN, WELCOME_CHANNELS, DRY_RUN,
+    # LOG_LEVEL, and PORT from a sibling .env file. Copy .env.example to .env
+    # before `docker compose up`.
+    env_file:
+      - .env
+    ports:
+      - '127.0.0.1:3000:3000'
+    healthcheck:
+      # Distroless has no shell or curl; rely on Node to probe itself.
+      test:
+        - CMD
+        - /nodejs/bin/node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
