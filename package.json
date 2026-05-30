@@ -24,7 +24,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@slack/bolt": "^4.1.0",
+    "@slack/bolt": "^4.7.3",
     "pino": "^9.5.0",
     "zod": "^3.23.8"
   },
