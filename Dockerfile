@@ -4,7 +4,7 @@
 # Compiles TypeScript and prunes dev dependencies. Pinned to a current LTS
 # Alpine image; the runtime stage below is distroless so we trade Alpine's
 # musl quirks only inside the build sandbox.
-FROM node:20-alpine AS builder
+FROM node:25-alpine AS builder
 
 WORKDIR /app
 
